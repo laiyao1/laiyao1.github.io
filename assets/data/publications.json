@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-04T12:51:08.202Z",
-  "total_citations": 554,
+  "generated_at": "2026-12-05T05:53:52.700Z",
+  "total_citations": 555,
   "papers": [
     {
       "id": "2026-pub-2",
@@ -33,7 +33,7 @@
     {
       "id": "2025-pub-2",
       "title": "FUDOKI: Discrete Flow-based Unified Understanding and Generation via Kinetic-Optimal Velocities",
-      "citations": 57,
+      "citations": 58,
       "semantic_scholar": {
         "paper_id": "17fdf94362b3ae856f67edafd6a8532dc87642ee",
         "external_ids": {
