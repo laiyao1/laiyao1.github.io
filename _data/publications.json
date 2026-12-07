@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T05:41:17.180Z",
+  "generated_at": "2026-12-07T06:01:30.157Z",
   "total_citations": 557,
   "papers": [
     {
@@ -23,8 +23,8 @@
       "semantic_scholar": {
         "paper_id": "613a987b8e8440693c30747479737abd3c2dfaa1",
         "external_ids": {
-          "DBLP": "journals/corr/abs-2508-02518",
           "ArXiv": "2508.02518",
+          "DBLP": "journals/tcad/LaiPLCHYLP26",
           "DOI": "10.1109/TCAD.2026.3673493",
           "CorpusId": 280422637
         }
