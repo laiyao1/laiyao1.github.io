@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-11T13:33:06.006Z",
-  "total_citations": 563,
+  "generated_at": "2026-12-12T13:34:54.842Z",
+  "total_citations": 564,
   "papers": [
     {
       "id": "2026-pub-2",
@@ -75,7 +75,7 @@
     {
       "id": "2023-pub-1",
       "title": "ChiPFormer: Transferable Chip Placement via Offline Decision Transformer",
-      "citations": 103,
+      "citations": 104,
       "semantic_scholar": {
         "paper_id": "4a810f17843145195d73d5c63dc0f1477ba9cafc",
         "external_ids": {
