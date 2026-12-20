@@ -1,4 +1,4 @@
-\documentclass{article}
+\documentclass[a4paper]{article}
 
 \usepackage[utf8]{inputenc}
 \usepackage{latexsym}
@@ -7,6 +7,7 @@
 \usepackage{marvosym}
 \usepackage{verbatim}
 \usepackage{enumitem}
+\usepackage{tabularx}
 \usepackage[pdftex]{hyperref}
 \usepackage{fancyhdr}
 \usepackage{graphicx}
@@ -19,10 +20,8 @@
 \definecolor{badgebg}{HTML}{FFF3CD}    % light yellow badge background
 \definecolor{badgeframe}{HTML}{E0B84C} % golden badge border
 \definecolor{badgetext}{HTML}{7A5A00}  % dark amber badge text
-% CCF-B badge (muted gray, one tier below the golden CCF-A)
-\definecolor{ccfbbg}{HTML}{ECECEC}     % light gray badge background
-\definecolor{ccfbframe}{HTML}{B5B5B5}  % gray badge border
-\definecolor{ccfbtext}{HTML}{555555}   % dark gray badge text
+% CCF ranks use unobtrusive text colors.
+\definecolor{ccfbtext}{HTML}{555555}   % muted gray for CCF-B
 
 % Inline rounded badge (light yellow)
 \newtcbox{\resumetag}{on line,
@@ -31,17 +30,6 @@
   colback=badgebg,
   colframe=badgeframe,
   coltext=badgetext,
-  arc=3pt,
-  boxrule=0.5pt
-}
-
-% Inline rounded badge (muted gray, for CCF-B)
-\newtcbox{\resumetaggray}{on line,
-  boxsep=1pt,
-  left=3pt,right=3pt,top=1pt,bottom=1pt,
-  colback=ccfbbg,
-  colframe=ccfbframe,
-  coltext=ccfbtext,
   arc=3pt,
   boxrule=0.5pt
 }
@@ -81,10 +69,10 @@
 
 \newcommand{\resumeSubheading}[4]{
   \vspace{-1pt}\item
-    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+    \begin{tabularx}{\linewidth}[t]{@{}>{\raggedright\arraybackslash}X@{\hspace{0.75em}}r@{}}
       \textbf{#1} & #2 \\
       \textit{\small#3} & \textit{\small #4} \\
-    \end{tabular*}\vspace{-5pt}
+    \end{tabularx}\vspace{-5pt}
 }
 
 \newcommand{\resumeSubheadingsimple}[2]{
@@ -96,23 +84,29 @@
 
 \newcommand{\resumeSubItem}[2]{\resumeItem{#1}{#2}\vspace{-4pt}}
 
-\renewcommand{\labelitemii}{$\circ$}
-
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*]}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*,beginpenalty=10000]}
 \newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}[topsep=0pt]}
-\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+% Continue numbering across research categories and keep headings with their first paper.
+\newlist{publicationlist}{enumerate}{1}
+\newcommand{\resumeItemListStart}{%
+  \begin{publicationlist}[
+    label={[\arabic*]},resume,align=right,
+    leftmargin=1.5em,labelsep=0.35em,labelwidth=1.8em,
+    topsep=0pt,itemsep=3pt,parsep=0pt,beginpenalty=10000]}
+\newcommand{\resumeItemListEnd}{\end{publicationlist}}
 
 % ====== CCF tag toggle ======
 \newif\ifshowCCF
-\showCCFtrue % set to \showCCFtrue to display [CCF-x]
+\showCCFtrue % Set to \showCCFfalse to hide the CCF ranks.
 \newcommand{\ccf}[1]{%
   \ifshowCCF
-    \ifnum\pdfstrcmp{#1}{A}=0
-      \resumetag{\textbf{CCF-#1}}%
-    \else
-      \resumetaggray{\textbf{CCF-#1}}%
-    \fi
+    \mbox{\footnotesize\bfseries
+      \ifnum\pdfstrcmp{#1}{A}=0
+        \color{badgetext}%
+      \else
+        \color{ccfbtext}%
+      \fi
+      CCF-#1}%
   \fi
 }
 
@@ -137,7 +131,7 @@
       {M.Eng. in Software Engineering;  GPA: 3.84/4.00; Rank: 1/98; Advisor: \href{https://www.thss.tsinghua.edu.cn/en/faculty/xiaojunye.htm}{Prof. Xiaojun Ye}}{Sep. 2017 -- Jun. 2020}
     \resumeSubheading
       {Fudan University (QS 2027 rank: 26)}{Shanghai, China}
-      {B.Eng. in Microelectronics;  GPA: 3.87/4.00; Rank: 2/69; Advisor: \href{https://sme.fudan.edu.cn/60/77/c31158a352375/page.htm}{Prof. Xuan Zeng}, \href{https://sme.fudan.edu.cn/5f/ec/c31146a352236/page.htm}{Prof. Minge Jing}}{Sep. 2013 -- Jun. 2017}
+      {B.Eng. in Microelectronics;  GPA: 3.87/4.00; Rank: 2/69\newline Advisors: \mbox{\href{https://sme.fudan.edu.cn/60/77/c31158a352375/page.htm}{Prof. Xuan Zeng}}, \mbox{\href{https://sme.fudan.edu.cn/5f/ec/c31146a352236/page.htm}{Prof. Minge Jing}}}{Sep. 2013 -- Jun. 2017}
   \resumeSubHeadingListEnd
 
 \section{Experience}
@@ -184,10 +178,10 @@
     \item{\textbf{Freshman Scholarship of Fudan University}\textit{ (Top 5\%) \hfill 2013}}
   \resumeSubHeadingListEnd
 
-\newpage
 \section{Publications}
   \begingroup
   \small
+  \interlinepenalty=10000 % Keep individual publication entries together across page breaks.
   \resumeSubHeadingListStart
     \setlength{\itemsep}{0pt}
     \setlength{\parsep}{0pt}
@@ -195,75 +189,76 @@
 
     \item{\textbf{Analog IC Design}}
     \resumeItemListStart
-      \item{[1] \textbf{Yao Lai}, Souradip Poddar, Sungyoung Lee, Guojin Chen, Mengkang Hu, Bei Yu, Ping Luo, David Z. Pan. ``AnalogCoder-Pro: Unifying Analog Circuit Generation and Optimization via Multi-modal LLMs.'' IEEE Transactions on Computer-Aided Design of Integrated Circuits \& Systems (TCAD), 2025. \ccf{A}}
-      \item{[2] \textbf{Yao Lai}, Sungyoung Lee, Guojin Chen, Souradip Poddar, Mengkang Hu, David Z. Pan, Ping Luo. ``AnalogCoder: Analog Circuit Design via Training-Free Code Generation.'' AAAI Conference on Artificial Intelligence (AAAI) \textbf{oral} (Top 5\%), 2025. \ccf{A}~\resumetag{\textbf{100+ citations}}~\resumetag{\textbf{Most Influential 2025 AAAI Papers (Paper Digest)}}}
-      \item{[3] Souradip Poddar, Youngmin Oh, \textbf{Yao Lai}, Hanqing Zhu, Bosun Hwang, David Z. Pan. ``INSIGHT: Universal Neural Simulator for Analog Circuits Harnessing Autoregressive Transformers.'' Design Automation Conference (DAC), 2025. \ccf{A}}
-      \item{[4] Mingzhen Li, Peng Xu, Yapeng Li, Shaoyi Wu, \textbf{Yao Lai}, Bei Yu. ``PathWeave: A Path-Aware Structural Representation for Macromodel Topology Recovery of Analog Circuits.'' Design, Automation and Test in Europe (DATE), 2027. \ccf{B}}
-      \item{[5] Mingzhen Li, \textbf{Yao Lai}, Bo Li, Guoyong Shi, Bei Yu. ``Symbolic Harness: A Topology-Agnostic Derive-and-Reason Framework for Analog Design.'' AAAI Conference on Artificial Intelligence (AAAI), 2027. \ccf{A}}
-      \item{[6] Zhishuai Zhang et al. (including \textbf{Yao Lai}). ``Long-Horizon Analog Design Bench: Benchmarking Agents on Hours-Long Analog and Mixed-Signal Circuit Design Tasks.'' International Conference on Learning Representations (ICLR), 2027.}
+      \item{\textbf{Yao Lai}, Souradip Poddar, Sungyoung Lee, Guojin Chen, Mengkang Hu, Bei Yu, Ping Luo, David Z. Pan. ``AnalogCoder-Pro: Unifying Analog Circuit Generation and Optimization via Multi-modal LLMs.'' IEEE Transactions on Computer-Aided Design of Integrated Circuits \& Systems (TCAD), 2025.~\ccf{A}}
+      \item{\textbf{Yao Lai}, Sungyoung Lee, Guojin Chen, Souradip Poddar, Mengkang Hu, David Z. Pan, Ping Luo. ``AnalogCoder: Analog Circuit Design via Training-Free Code Generation.'' AAAI Conference on Artificial Intelligence (AAAI) \textbf{oral} (Top 5\%), 2025.~\ccf{A}~\resumetag{\textbf{100+ citations}}~\resumetag{\textbf{Most Influential 2025 AAAI Papers (Paper Digest)}}}
+      \item{Souradip Poddar, Youngmin Oh, \textbf{Yao Lai}, Hanqing Zhu, Bosun Hwang, David Z. Pan. ``INSIGHT: Universal Neural Simulator for Analog Circuits Harnessing Autoregressive Transformers.'' Design Automation Conference (DAC), 2025.~\ccf{A}}
+      \item{Mingzhen Li, Peng Xu, Yapeng Li, Shaoyi Wu, \textbf{Yao Lai}, Bei Yu. ``PathWeave: A Path-Aware Structural Representation for Macromodel Topology Recovery of Analog Circuits.'' Design, Automation and Test in Europe (DATE), 2027.~\ccf{B}}
+      \item{Mingzhen Li, \textbf{Yao Lai}, Bo Li, Guoyong Shi, Bei Yu. ``Symbolic Harness: A Topology-Agnostic Derive-and-Reason Framework for Analog Design.'' AAAI Conference on Artificial Intelligence (AAAI), 2027.~\ccf{A}}
+      \item{Zhishuai Zhang et al. (including \textbf{Yao Lai}). ``Long-Horizon Analog Design Bench: Benchmarking Agents on Hours-Long Analog and Mixed-Signal Circuit Design Tasks.'' International Conference on Learning Representations (ICLR), 2027.}
     \resumeItemListEnd
 
     \vspace{3pt}
     \item{\textbf{Physical Design}}
     \resumeItemListStart
-      \item{[7] \textbf{Yao Lai}, Jinxin Liu, Zhentao Tang, Wang Bin, Jianye Hao, Ping Luo. ``ChiPFormer: Transferable Chip Placement via Offline Decision Transformer.'' International Conference on Machine Learning (ICML), 2023. \ccf{A}~\resumetag{\textbf{100+ citations}}}
-      \item{[8] \textbf{Yao Lai}, Yao Mu, Ping Luo. ``MaskPlace: Fast Chip Placement via Reinforced Visual Representation Learning.'' Advances in Neural Information Processing Systems (NeurIPS) \textbf{spotlight}, 2022. \ccf{A}~\resumetag{\textbf{100+ citations}}}
-      \item{[9] Guojin Chen, Keren Zhu, Seunggeun Kim, Hanqing Zhu, \textbf{Yao Lai}, Bei Yu, David Z. Pan. ``LLM-Enhanced Bayesian Optimization for Efficient Analog Layout Constraint Generation.'' arXiv, 2024.}
-      \item{[10] Yunqi Shi, Xi Lin, Zhiang Wang, Siyuan Xu, Shixiong Kai, \textbf{Yao Lai}, Chengrui Gao, Ke Xue, Mingxuan Yuan, Chao Qian, Zhi-Hua Zhou. ``Re$^{\text{2}}$MaP: Macro Placement by Recursively Prototyping and Packing Tree-based Relocating.'' IEEE Transactions on Computer-Aided Design of Integrated Circuits \& Systems (TCAD), 2026. \ccf{A}}
-      \item{[11] \textbf{Yao Lai}, Ming'e Jing. ``On-chip Network Source Routing Algorithm Based on A* Algorithm Optimization.'' Journal of Fudan University, 2018. (in Chinese)}
+      \item{\textbf{Yao Lai}, Jinxin Liu, Zhentao Tang, Wang Bin, Jianye Hao, Ping Luo. ``ChiPFormer: Transferable Chip Placement via Offline Decision Transformer.'' International Conference on Machine Learning (ICML), 2023.~\ccf{A}~\resumetag{\textbf{100+ citations}}}
+      \item{\textbf{Yao Lai}, Yao Mu, Ping Luo. ``MaskPlace: Fast Chip Placement via Reinforced Visual Representation Learning.'' Advances in Neural Information Processing Systems (NeurIPS) \textbf{spotlight}, 2022.~\ccf{A}~\resumetag{\textbf{100+ citations}}}
+      \item{Guojin Chen, Keren Zhu, Seunggeun Kim, Hanqing Zhu, \textbf{Yao Lai}, Bei Yu, David Z. Pan. ``LLM-Enhanced Bayesian Optimization for Efficient Analog Layout Constraint Generation.'' arXiv, 2024.}
+      \item{Yunqi Shi, Xi Lin, Zhiang Wang, Siyuan Xu, Shixiong Kai, \textbf{Yao Lai}, Chengrui Gao, Ke Xue, Mingxuan Yuan, Chao Qian, Zhi-Hua Zhou. ``Re$^{\text{2}}$MaP: Macro Placement by Recursively Prototyping and Packing Tree-based Relocating.'' IEEE Transactions on Computer-Aided Design of Integrated Circuits \& Systems (TCAD), 2026.~\ccf{A}}
+      \item{\textbf{Yao Lai}, Ming'e Jing. ``On-chip Network Source Routing Algorithm Based on A* Algorithm Optimization.'' Journal of Fudan University, 2018. (in Chinese)}
     \resumeItemListEnd
 
     \vspace{3pt}
     \item{\textbf{Logic Design \& Computer Arithmetic}}
     \resumeItemListStart
-      \item{[12] \textbf{Yao Lai}, Jinxin Liu, David Z. Pan, Ping Luo. ``Scalable and Effective Arithmetic Tree Generation for Adder and Multiplier Designs.'' Advances in Neural Information Processing Systems (NeurIPS) \textbf{spotlight} (Top 2\%), 2024. \ccf{A}}
-      \item{[13] Jing Wang, Zheng Li, Lei Li, Fan He, Liyu Lin, \textbf{Yao Lai}, Yan Li, Xiaoyang Zeng, Yufeng Guo. ``Principle-Guided Verilog Optimization: IP-Safe Knowledge Transfer via Local-Cloud Collaboration.'' IEEE International Conference on Artificial Intelligence Circuits and Systems (AICAS), 2026.}
+      \item{\textbf{Yao Lai}, Jinxin Liu, David Z. Pan, Ping Luo. ``Scalable and Effective Arithmetic Tree Generation for Adder and Multiplier Designs.'' Advances in Neural Information Processing Systems (NeurIPS) \textbf{spotlight} (Top 2\%), 2024.~\ccf{A}}
+      \item{Jing Wang, Zheng Li, Lei Li, Fan He, Liyu Lin, \textbf{Yao Lai}, Yan Li, Xiaoyang Zeng, Yufeng Guo. ``Principle-Guided Verilog Optimization: IP-Safe Knowledge Transfer via Local-Cloud Collaboration.'' IEEE International Conference on Artificial Intelligence Circuits and Systems (AICAS), 2026.}
     \resumeItemListEnd
 
     \vspace{3pt}
     \item{\textbf{Circuit Representation \& Modeling}}
     \resumeItemListStart
-      \item{[14] Sungyoung Lee, \textbf{Yao Lai}, Ziyi Wang, Seunggeun Kim, Taekyun Lee, David Z. Pan. ``Dual-Augmentation Graph Contrastive Pretraining for Transistor-level Integrated Circuits.'' arXiv, 2025.}
-      \item{[15] Yihan Wang, Lei Li, \textbf{Yao Lai}, Jing Wang, Yan Lu. ``AnalogRetriever: Learning Cross-Modal Representations for Analog Circuit Retrieval.'' IEEE/ACM International Conference on Computer-Aided Design (ICCAD), 2026. \ccf{B}}
+      \item{Sungyoung Lee, \textbf{Yao Lai}, Ziyi Wang, Seunggeun Kim, Taekyun Lee, David Z. Pan. ``Dual-Augmentation Graph Contrastive Pretraining for Transistor-level Integrated Circuits.'' arXiv, 2025.}
+      \item{Yihan Wang, Lei Li, \textbf{Yao Lai}, Jing Wang, Yan Lu. ``AnalogRetriever: Learning Cross-Modal Representations for Analog Circuit Retrieval.'' IEEE/ACM International Conference on Computer-Aided Design (ICCAD), 2026.~\ccf{B}}
     \resumeItemListEnd
 
     \vspace{3pt}
     \item{\textbf{Design for Manufacturing}}
     \resumeItemListStart
-      \item{[16] \textbf{Yao Lai}, Xuyuan Xiong, Zeyue Xue, Guojin Chen, Jing Wang, Xihui Liu, Rui Zhang, Robert Mullins, Bei Yu, Ping Luo. ``Fast Inverse Lithography via GRPO Reinforced Flow Matching.'' International Conference on Machine Learning (ICML), 2026. \ccf{A}}
+      \item{\textbf{Yao Lai}, Xuyuan Xiong, Zeyue Xue, Guojin Chen, Jing Wang, Xihui Liu, Rui Zhang, Robert Mullins, Bei Yu, Ping Luo. ``Fast Inverse Lithography via GRPO Reinforced Flow Matching.'' International Conference on Machine Learning (ICML), 2026.~\ccf{A}}
     \resumeItemListEnd
 
-    \newpage
+    \vspace{3pt}
     \item{\textbf{Multimodal Foundation Models}}
     \resumeItemListStart
-      \item{[17] Jin Wang*, \textbf{Yao Lai*}, Aoxue Li, Shifeng Zhang, Jiacheng Sun, Ning Kang, Chengyue Wu, Zhenguo Li, Ping Luo. ``FUDOKI: Discrete Flow-based Unified Understanding and Generation via Kinetic-Optimal Velocities.'' Advances in Neural Information Processing Systems (NeurIPS) \textbf{spotlight} (Top 2\%), 2025. \ccf{A}}
+      \item{Jin Wang*, \textbf{Yao Lai*}, Aoxue Li, Shifeng Zhang, Jiacheng Sun, Ning Kang, Chengyue Wu, Zhenguo Li, Ping Luo. ``FUDOKI: Discrete Flow-based Unified Understanding and Generation via Kinetic-Optimal Velocities.'' Advances in Neural Information Processing Systems (NeurIPS) \textbf{spotlight} (Top 2\%), 2025.~\ccf{A}}
+      \item{Xuyuan Xiong, Jiwen Yu, \textbf{Yao Lai}, Xintao Wang, Pengfei Wan, Xihui Liu. ``CompWorld: Compositional Action Control for Video World Models.'' International Conference on Learning Representations (ICLR), 2027.}
     \resumeItemListEnd
 
     \vspace{3pt}
     \item{\textbf{Computer Architecture}}
     \resumeItemListStart
-      \item{[18] Chunlin Tian, Zeyu Cao, \textbf{Yao Lai}, Nicholas D. Lane, Li Li. ``GearShift: Heterogeneity-Aware Hierarchical Adaptation for Edge LLM Inference.'' IEEE International Symposium on High-Performance Computer Architecture (HPCA), 2027. \ccf{A}}
-      \item{[19] Jiayi Nie, Haoran Wu, \textbf{Yao Lai}, Zeyu Cao, Cheng Zhang, Binglei Lou, Erwei Wang, Jianyi Cheng, Timothy M. Jones, Robert Mullins, Rika Antonova, Yiren Zhao. ``KernelCraft: Benchmarking for Agentic Close-to-Metal Kernel Generation on Emerging Hardware.'' International Conference on Machine Learning (ICML), 2026. \ccf{A}}
-      \item{[20] Binglei Lou, Haoran Wu, Kevin Lau, Gregor MacDonald, Jiayi Nie, \textbf{Yao Lai}, Can Xiao, Xuan Guo, Jianyi Cheng, Rika Antonova, Robert Mullins, Aaron Zhao. ``NPU Design for Diffusion Language Model Inference.'' arXiv, 2026.}
-      \item{[21] Haoran Wu, Zeyu Cao, \textbf{Yao Lai}, Binglei Lou, Jiayi Nie, Can Xiao, Timi Adeniran, Przemyslaw Forys, Kauser Johar, Catriona Wright, Junyi Liu, Kai Shi, Nicholas D. Lane, Rika Antonova, Jianyi Cheng, Timothy Jones, Aaron Zhao, Robert Mullins. ``MemExplorer: Navigating the Heterogeneous Memory Design Space for Agentic Inference NPUs.'' arXiv, 2026.}
+      \item{Chunlin Tian, Zeyu Cao, \textbf{Yao Lai}, Nicholas D. Lane, Li Li. ``GearShift: Heterogeneity-Aware Hierarchical Adaptation for Edge LLM Inference.'' IEEE International Symposium on High-Performance Computer Architecture (HPCA), 2027.~\ccf{A}}
+      \item{Jiayi Nie, Haoran Wu, \textbf{Yao Lai}, Zeyu Cao, Cheng Zhang, Binglei Lou, Erwei Wang, Jianyi Cheng, Timothy M. Jones, Robert Mullins, Rika Antonova, Yiren Zhao. ``KernelCraft: Benchmarking for Agentic Close-to-Metal Kernel Generation on Emerging Hardware.'' International Conference on Machine Learning (ICML), 2026.~\ccf{A}}
+      \item{Binglei Lou, Haoran Wu, Kevin Lau, Gregor MacDonald, Jiayi Nie, \textbf{Yao Lai}, Can Xiao, Xuan Guo, Jianyi Cheng, Rika Antonova, Robert Mullins, Aaron Zhao. ``NPU Design for Diffusion Language Model Inference.'' arXiv, 2026.}
+      \item{Haoran Wu, Zeyu Cao, \textbf{Yao Lai}, Binglei Lou, Jiayi Nie, Can Xiao, Timi Adeniran, Przemyslaw Forys, Kauser Johar, Catriona Wright, Junyi Liu, Kai Shi, Nicholas D. Lane, Rika Antonova, Jianyi Cheng, Timothy Jones, Aaron Zhao, Robert Mullins. ``MemExplorer: Navigating the Heterogeneous Memory Design Space for Agentic Inference NPUs.'' arXiv, 2026.}
     \resumeItemListEnd
 
     \vspace{3pt}
     \item{\textbf{Model Quantization}}
     \resumeItemListStart
-      \item{[22] Zeyu Cao*, \textbf{Yao Lai*}, Boyang Gu*, Cheng Zhang, Pedro Gimenes, Jianqiao Lu, Xitong Gao, Jianyi Cheng, Robert D. Mullins, Yiren Zhao. ``Scaling Laws for Mixed Quantization.'' Conference on Empirical Methods in Natural Language Processing (EMNLP), 2026. \ccf{B}}
+      \item{Zeyu Cao*, \textbf{Yao Lai*}, Boyang Gu*, Cheng Zhang, Pedro Gimenes, Jianqiao Lu, Xitong Gao, Jianyi Cheng, Robert D. Mullins, Yiren Zhao. ``Scaling Laws for Mixed Quantization.'' Conference on Empirical Methods in Natural Language Processing (EMNLP), 2026.~\ccf{B}}
     \resumeItemListEnd
 
     \vspace{3pt}
     \item{\textbf{AI for Security and Planning}}
     \resumeItemListStart
-      \item{[23] \textbf{Yao Lai}, Guolou Ping, Xiaojun Ye. ``OpenSmax: Unknown Domain Generation Algorithm Detection.'' European Conference on Artificial Intelligence (ECAI), 2020. \ccf{B}}
-      \item{[24] Lan Zhang, \textbf{Yao Lai}, Xiaojun Ye. ``Attention Mechanism Based Detection of Malware Call Sequences.'' Computer Science, 2019. (in Chinese)}    \resumeItemListEnd
+      \item{\textbf{Yao Lai}, Guolou Ping, Xiaojun Ye. ``OpenSmax: Unknown Domain Generation Algorithm Detection.'' European Conference on Artificial Intelligence (ECAI), 2020.~\ccf{B}}
+    \resumeItemListEnd
 
     \vspace{3pt}
     \item{\textbf{Surveys on AI for EDA}}
     \resumeItemListStart
-      \item{[25] Jing Wang, Liyu Lin, Lei Li, Linyi Chen, Zheng Li, \textbf{Yao Lai}, Yan Li, Jiafei Yao, Xiaoyang Zeng, Yufeng Guo. ``A Survey on the Applications of Large Language Models in Electronic Design Automation.'' Acta Electronica Sinica, 2026. (in Chinese)}
+      \item{Jing Wang, Liyu Lin, Lei Li, Linyi Chen, Zheng Li, \textbf{Yao Lai}, Yan Li, Jiafei Yao, Xiaoyang Zeng, Yufeng Guo. ``A Survey on the Applications of Large Language Models in Electronic Design Automation.'' Acta Electronica Sinica, 2026. (in Chinese)}
     \resumeItemListEnd
 
   \resumeSubHeadingListEnd
@@ -280,15 +275,15 @@
 %     % \item{\textbf{Certification}{: Certified Software Professional (CSP) Top 0.1\%}}
 %   \resumeSubHeadingListEnd
 
-\section{Language Skills}
+\section{Academic Service}
 
   \resumeSubHeadingListStart
     \setlength{\itemsep}{0pt}
     \setlength{\parsep}{0pt}
     \setlength{\parskip}{0pt}
-    \item{\textbf{English}{: \textbf{Advanced} TOEFL-iBT: 102 }}
-    \item{\textbf{Japanese}{: \textbf{Intermediate} JLPT-N2 (Japanese Language Proficiency Test)}}
-    \item{\textbf{Cantonese}{: \textbf{Intermediate} }}
+    \item{\textbf{Area Chair (AC):} ICLR 2027}
+    \item{\textbf{Technical Program Committee (TPC) Member:} ASP-DAC 2027, ICTA 2026}
+    \item{\textbf{Workshop Co-organizer:} ICASSP}
   \resumeSubHeadingListEnd
 
 
