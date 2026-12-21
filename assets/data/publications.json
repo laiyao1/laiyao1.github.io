@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-20T03:32:56.276Z",
-  "total_citations": 576,
+  "generated_at": "2026-12-21T03:51:46.043Z",
+  "total_citations": 577,
   "papers": [
     {
       "id": "2026-pub-2",
@@ -47,7 +47,7 @@
     {
       "id": "2025-pub-1",
       "title": "AnalogCoder: Analog Circuit Design via Training-Free Code Generation",
-      "citations": 220,
+      "citations": 221,
       "semantic_scholar": {
         "paper_id": "bcfd6404ad1c913b915d1f7731d3bc69564d98e7",
         "external_ids": {
